@@ -22,6 +22,8 @@ const pageData = await getWritingHubData(maybeLocale);
   routeKey="writing"
   messages={pageData.messages}
   routeMeta={pageData.routeMeta}
+  head={pageData.head}
+  sidebar={pageData.sidebar}
 >
   <WritingHubPage
     copy={pageData.messages.writing.page}

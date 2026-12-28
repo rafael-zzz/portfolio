@@ -90,9 +90,5 @@ export function getMessages(locale: Locale): Messages {
   return messagesByLocale[locale] ?? messagesByLocale[DEFAULT_LOCALE];
 }
 
-export function getAllMessages(): Record<Locale, Messages> {
-  return messagesByLocale;
-}
-
 export { LOCALES, DEFAULT_LOCALE, isLocale } from "@/i18n/config";
 export type { Locale } from "@/i18n/config";

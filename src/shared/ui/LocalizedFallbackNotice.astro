@@ -11,9 +11,9 @@ const { copy, contentLocale } = Astro.props;
 ---
 
 <div class="fallback-notice">
-  <p class="fallback-badge font-['Departure_Mono']">{copy.badge}</p>
-  <h2 class="fallback-title font-['Departure_Mono']">{copy.title}</h2>
-  <p class="fallback-description font-['Departure_Mono']">
+  <p class="fallback-badge font-mono">{copy.badge}</p>
+  <h2 class="fallback-title font-mono">{copy.title}</h2>
+  <p class="fallback-description font-mono">
     {copy.description}
     <span class="fallback-locale">[{contentLocale.toUpperCase()}]</span>
   </p>
@@ -21,35 +21,39 @@ const { copy, contentLocale } = Astro.props;
 
 <style>
   .fallback-notice {
-    border: 1px solid rgba(255, 196, 107, 0.36);
-    background: linear-gradient(180deg, rgba(31, 22, 8, 0.9), rgba(22, 15, 5, 0.9));
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    border: 1px solid rgb(var(--color-warn-rgb) / 0.36);
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-warn-surface-rgb) / 0.9),
+      rgb(var(--color-warn-surface-rgb) / 0.9)
+    );
+    box-shadow: 0 0 0 1px rgb(var(--color-white-rgb) / 0.04) inset;
     margin: 1rem 1rem 0;
     padding: 0.9rem 1rem;
   }
 
   .fallback-badge {
-    color: rgba(255, 208, 122, 0.9);
+    color: rgb(var(--color-warn-rgb) / 0.9);
     font-size: 0.68rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
   .fallback-title {
-    color: #fff4dd;
+    color: rgb(var(--color-warn-ink-rgb));
     font-size: 1rem;
     margin-top: 0.35rem;
   }
 
   .fallback-description {
-    color: rgba(255, 241, 220, 0.86);
+    color: rgb(var(--color-warn-ink-rgb) / 0.86);
     font-size: 0.9rem;
     line-height: 1.65;
     margin-top: 0.45rem;
   }
 
   .fallback-locale {
-    color: #ffd07a;
+    color: rgb(var(--color-warn-rgb));
     letter-spacing: 0.08em;
   }
 </style>

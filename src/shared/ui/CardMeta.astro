@@ -1,0 +1,17 @@
+---
+interface Props {
+  kicker: string;
+  /** ISO string for the <time> element; omitted renders the kicker alone. */
+  datetime?: string;
+  dateLabel?: string;
+  class?: string;
+}
+
+const { kicker, datetime, dateLabel, class: className = "" } = Astro.props;
+---
+
+<div class:list={["card-meta", className]}>
+  <span>{kicker}</span>
+  {datetime && <time datetime={datetime}>{dateLabel}</time>}
+  <slot />
+</div>

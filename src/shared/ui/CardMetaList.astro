@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: Array<{ term: string; value: string | number }>;
+  class?: string;
+}
+
+const { items, class: className = "" } = Astro.props;
+---
+
+<dl class:list={["card-meta-list", className]}>
+  {
+    items.map((item) => (
+      <div>
+        <dt>{item.term}</dt>
+        <dd>{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>

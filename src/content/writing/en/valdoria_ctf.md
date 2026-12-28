@@ -1,7 +1,7 @@
 ---
 locale: en
 title: Valdoria CTF
-description: Back to 1984, searching through data
+description: A CTF write-up on mapping a fictional government portal and extracting a protected intelligence file.
 publishedAt: 2026-03-14
 draft: false
 featured: true

@@ -1,19 +1,40 @@
+import type { Locale } from "@/i18n";
 import type { LocalizedContent } from "@/shared/lib/localizedContent";
-import type { ProjectEntry } from "@/features/projects/lib/content";
+import { getSourceSlug } from "@/shared/lib/contentSlug";
+
+interface ProjectCardEntryLike {
+  id: string;
+  data: {
+    locale: Locale;
+    sourceSlug?: string;
+    title: string;
+    summary: string;
+    role: string;
+    status: string;
+    stack: string[];
+    year: number;
+    repoUrl?: string;
+  };
+}
 
 export interface ProjectCard {
+  /** Source slug. Shown as the card's file name, the same one the sidebar lists. */
+  slug: string;
   title: string;
   summary: string;
   role: string;
   status: string;
   stack: string[];
   year: number;
-  repoUrl: string;
+  repoUrl?: string;
   isFallback: boolean;
 }
 
-export function buildProjectCards(entries: Array<LocalizedContent<ProjectEntry>>): ProjectCard[] {
+export function buildProjectCards(
+  entries: Array<LocalizedContent<ProjectCardEntryLike>>,
+): ProjectCard[] {
   return entries.map((entry) => ({
+    slug: getSourceSlug(entry.entry),
     title: entry.entry.data.title,
     summary: entry.entry.data.summary,
     role: entry.entry.data.role,

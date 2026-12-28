@@ -4,15 +4,32 @@ import { buildWritingRouteMeta } from "@/i18n/routes";
 import {
   getCanonicalWritingEntries,
   getLocalizedWritingEntry,
+  renderWritingEntry,
 } from "@/features/writing/lib/content";
+import { buildIssueNumbers } from "@/features/writing/model/issueNumbers";
+import {
+  buildTableOfContents,
+  estimateReadingMinutes,
+  type TocItem,
+} from "@/features/writing/model/tableOfContents";
+import { getSidebarData } from "@/features/chrome/model/getSidebarData";
+import type { SidebarData } from "@/features/chrome/model/sidebarData";
 import { getSourceSlug } from "@/shared/lib/contentSlug";
+import { buildPageHead, type PageHead } from "@/shared/lib/pageHead";
+
+type RenderedWritingEntry = Awaited<ReturnType<typeof renderWritingEntry>>;
 
 export interface WritingPageData {
   locale: Locale;
   messages: ReturnType<typeof getMessages>;
   routeMeta: ReturnType<typeof buildWritingRouteMeta>;
+  head: PageHead;
+  sidebar: SidebarData;
   entry: NonNullable<Awaited<ReturnType<typeof getLocalizedWritingEntry>>>;
+  Content: RenderedWritingEntry["Content"];
+  toc: TocItem[];
   issueNumber: number;
+  readingMinutes: number;
 }
 
 export async function getWritingPageData(
@@ -25,19 +42,25 @@ export async function getWritingPageData(
     return undefined;
   }
 
-  const canonicalEntries = await getCanonicalWritingEntries();
-  const canonicalOldestFirst = [...canonicalEntries].reverse();
-  const sourceSlug = getSourceSlug(entry.entry);
-  const issueIndex = canonicalOldestFirst.findIndex(
-    (canonicalEntry) => getSourceSlug(canonicalEntry) === sourceSlug,
-  );
-  const issueNumber = issueIndex >= 0 ? issueIndex + 1 : 0;
+  const messages = getMessages(locale);
+  const issueNumbers = buildIssueNumbers(await getCanonicalWritingEntries());
+  const { Content, headings } = await renderWritingEntry(entry.entry);
 
   return {
     locale,
-    messages: getMessages(locale),
+    messages,
     routeMeta: buildWritingRouteMeta(locale, slug),
+    head: buildPageHead(messages.head, {
+      title: entry.entry.data.title,
+      description: entry.entry.data.description,
+      type: "article",
+      publishedTime: entry.entry.data.publishedAt.toISOString(),
+    }),
+    sidebar: await getSidebarData(locale),
     entry,
-    issueNumber,
+    Content,
+    toc: buildTableOfContents(headings),
+    issueNumber: issueNumbers.get(getSourceSlug(entry.entry)) ?? 0,
+    readingMinutes: estimateReadingMinutes(entry.entry.body),
   };
 }

@@ -11,35 +11,33 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<SectionFrame class="intro-section">
-  <SectionHeader title={copy.title} eyebrow="/profile/boot" />
+<SectionFrame>
+  <SectionHeader as="p" title={copy.title} eyebrow="/profile/boot" meta="SYS://ONLINE" />
   <div class="content-container">
-    <div class="mx-auto max-w-7xl px-3">
-      <div class="intro-layout">
-        <div class="intro-copy-panel">
-          <p class="intro-copy-meta font-['Departure_Mono']">STATUS: ACTIVE</p>
-          <h1 class="intro-header font-wayfarers mb-3">
-            <span class="inline-block">{copy.heading}</span>
-          </h1>
-          <p class="intro-description font-['Departure_Mono']">
-            {copy.description}
-          </p>
-        </div>
+    <div class="intro-layout">
+      <div class="intro-copy-panel">
+        <p class="intro-copy-meta font-mono">{copy.statusLabel}</p>
+        <h1 class="intro-header font-wayfarers mb-3">
+          <span class="inline-block">{copy.heading}</span>
+        </h1>
+        <p class="intro-description font-mono">
+          {copy.description}
+        </p>
+      </div>
 
-        <div class="intro-visual-panel">
-          <picture class="intro-visual-frame">
-            <a href="https://linkedin.com/in/rafael-m-peixoto">
-              <img
-                src={blackholeGif.src}
-                alt={copy.imageAlt}
-                width="300"
-                height="300"
-                class="w-full h-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-            </a>
-          </picture>
+      <div class="intro-visual-panel">
+        <div class="intro-visual-frame">
+          <a href="https://linkedin.com/in/rafael-m-peixoto">
+            <img
+              src={blackholeGif.src}
+              alt={copy.imageAlt}
+              width="300"
+              height="300"
+              class="w-full h-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </a>
         </div>
       </div>
     </div>
@@ -60,15 +58,15 @@ const { copy } = Astro.props;
 
   .intro-copy-panel,
   .intro-visual-panel {
-    background: rgba(3, 6, 11, 0.54);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 0 1px rgba(215, 215, 215, 0.06) inset;
+    background: rgb(var(--color-surface-rgb) / 0.54);
+    border: 1px solid rgb(var(--color-white-rgb) / 0.12);
+    box-shadow: 0 0 0 1px rgb(var(--color-hairline-rgb) / var(--alpha-sheen)) inset;
     padding: 1rem;
     position: relative;
   }
 
   .intro-copy-meta {
-    color: rgba(220, 220, 220, 0.78);
+    color: var(--color-ink-dim);
     font-size: 0.7rem;
     letter-spacing: 0.18em;
     margin-bottom: 0.7rem;
@@ -76,16 +74,16 @@ const { copy } = Astro.props;
   }
 
   .intro-header {
-    color: #ffffff;
-    font-size: 1.47rem;
-    line-height: 1;
+    color: var(--color-ink);
+    font-size: 2.15rem;
+    line-height: 1.18;
     text-shadow:
       0 0 14px var(--site-accent-color),
-      0 0 20px rgba(183, 214, 255, 0.4);
+      0 0 20px rgb(var(--site-accent-rgb) / 0.4);
   }
 
   .intro-description {
-    color: rgba(226, 241, 255, 0.9);
+    color: rgb(var(--color-ink-blue-rgb) / 0.9);
     font-size: 1rem;
     line-height: 1.9;
   }
@@ -98,8 +96,8 @@ const { copy } = Astro.props;
 
   .intro-visual-frame {
     aspect-ratio: 1;
-    border: 1px solid rgba(215, 215, 215, 0.26);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+    border: 1px solid rgb(var(--color-hairline-rgb) / 0.26);
+    box-shadow: 0 0 0 1px rgb(var(--color-white-rgb) / 0.07) inset;
     overflow: hidden;
     position: relative;
     width: min(100%, 360px);
@@ -111,11 +109,11 @@ const { copy } = Astro.props;
     left: 0.6rem;
     bottom: 0.6rem;
     z-index: 1;
-    color: rgba(255, 255, 255, 0.76);
+    color: rgb(var(--color-white-rgb) / 0.76);
     font-family: "Departure Mono", monospace;
     font-size: 0.66rem;
     letter-spacing: 0.16em;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgb(var(--color-shadow-rgb) / 0.6);
     padding: 0.2rem 0.35rem;
   }
 
@@ -127,7 +125,7 @@ const { copy } = Astro.props;
 
   @media (max-width: 640px) {
     .intro-header {
-      font-size: 2.15rem;
+      font-size: 1.47rem;
     }
 
     .content-container {

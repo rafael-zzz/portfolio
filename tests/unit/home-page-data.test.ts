@@ -3,7 +3,7 @@ import type { LocalizedContent } from "@/shared/lib/localizedContent";
 import { buildWritingPreviews } from "@/features/writing/model/writingPreviews";
 
 type WritingPreviewEntry = {
-  slug: string;
+  id: string;
   data: {
     locale: "en" | "pt" | "de" | "es";
     sourceSlug?: string;
@@ -31,7 +31,7 @@ function createLocalizedEntry(
     contentLocale,
     isFallback: routeLocale !== contentLocale,
     entry: {
-      slug: `${contentLocale}/${slug}`,
+      id: `${contentLocale}/${slug}.md`,
       data: {
         locale: contentLocale,
         title,
@@ -65,6 +65,8 @@ describe("writing previews", () => {
       "/pt/writing/second",
       "/pt/writing/first",
     ]);
+    // Newest first in, so the newest entry is the highest issue.
+    expect(previews.map((entry) => entry.issueNumber)).toEqual([3, 2, 1]);
   });
 
   it("marks fallback entries and uses canonical english slug paths", () => {
@@ -83,5 +85,19 @@ describe("writing previews", () => {
     expect(previews).toHaveLength(1);
     expect(previews[0]?.isFallback).toBe(true);
     expect(previews[0]?.href).toBe("/de/writing/systems-notes");
+  });
+
+  it("takes issue numbers from the full archive when given a subset", () => {
+    const previews = buildWritingPreviews(
+      "en",
+      [createLocalizedEntry("en", "en", "second", "Second", "desc", "2025-02-02", [])],
+      new Map([
+        ["third", 3],
+        ["second", 2],
+        ["first", 1],
+      ]),
+    );
+
+    expect(previews[0]?.issueNumber).toBe(2);
   });
 });

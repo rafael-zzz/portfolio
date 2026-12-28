@@ -145,8 +145,7 @@ Que leva a descoberta da segunda questão.
 
 "Tavares Lunik Bernardi".
 
-`PS: Por curiosidade, vim a descobrir depois que eu poderia ter utilizado o arquivo em GO já providenciado pela dashboard do administrador, mas também teria que implementar a lógica para descriptografar.
-`
+`PS: Por curiosidade, vim a descobrir depois que eu poderia ter utilizado o arquivo em GO já providenciado pela dashboard do administrador, mas também teria que implementar a lógica para descriptografar.`
 
 ## JS Obfuscado
 
@@ -227,6 +226,8 @@ PS: Lembra sobre aquele código em GO que eu falei que poderia ter reduzido o te
 ```
 
 ![sphinx.go](/writing/valdoria_ctf/arquivos_dashboard.png)
+
+---
 
 ## Encerramento
 

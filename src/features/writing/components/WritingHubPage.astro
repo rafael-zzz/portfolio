@@ -1,9 +1,12 @@
 ---
 import type { Messages } from "@/i18n/schema";
 import type { WritingPreview } from "@/features/writing/model/writingPreviews";
+import WritingCard from "@/features/writing/components/WritingCard.astro";
+import { padCount } from "@/shared/lib/format";
 import SectionFrame from "@/shared/ui/SectionFrame.astro";
 import SectionHeader from "@/shared/ui/SectionHeader.astro";
-import RetroCard from "@/shared/ui/RetroCard.astro";
+import RetroEmptyState from "@/shared/ui/RetroEmptyState.astro";
+import SectionSummary from "@/shared/ui/SectionSummary.astro";
 import LocalizedFallbackNotice from "@/shared/ui/LocalizedFallbackNotice.astro";
 
 interface Props {
@@ -17,141 +20,25 @@ const { copy, fallbackCopy, entries, hasFallback } = Astro.props;
 ---
 
 <SectionFrame>
-  <SectionHeader title={copy.title} eyebrow={copy.eyebrow} />
-  <div class="writing-hub-summary font-['Departure_Mono']">{copy.summary}</div>
+  <SectionHeader
+    as="h1"
+    title={copy.title}
+    eyebrow={copy.eyebrow}
+    meta={`TOTAL:${padCount(entries.length)}`}
+  />
+  <SectionSummary variant="band">{copy.summary}</SectionSummary>
 
   {hasFallback && <LocalizedFallbackNotice copy={fallbackCopy} contentLocale="en" />}
 
   {
     entries.length > 0 ? (
-      <div class="writing-hub-grid">
+      <div class="retro-grid" style="--retro-grid-min: 250px">
         {entries.map((entry) => (
-          <RetroCard>
-            <article class="writing-hub-card font-['Departure_Mono']">
-              <div class="writing-hub-meta">
-                <span>ENTRY_LOG</span>
-                <time datetime={entry.publishedAt.toISOString()}>{entry.publishedDateLabel}</time>
-              </div>
-              <h2 class="writing-hub-title font-wayfarers">{entry.title}</h2>
-              <p class="writing-hub-description">{entry.description}</p>
-              <div class="writing-hub-tags">
-                {entry.tags.map((tag) => (
-                  <span>{tag}</span>
-                ))}
-              </div>
-              <div class="writing-hub-footer">
-                <a class="writing-hub-link hover-glow" href={entry.href}>
-                  {copy.readMoreLabel}
-                </a>
-                {entry.isFallback && <span class="writing-hub-fallback">EN</span>}
-              </div>
-            </article>
-          </RetroCard>
+          <WritingCard entry={entry} readMoreLabel={copy.readMoreLabel} headingLevel="h2" />
         ))}
       </div>
     ) : (
-      <div class="writing-hub-empty font-['Departure_Mono']">
-        <span class="writing-hub-empty-prompt blink-cursor">C:\&gt;</span> {copy.emptyLabel}
-      </div>
+      <RetroEmptyState label={copy.emptyLabel} last />
     )
   }
 </SectionFrame>
-
-<style>
-  .writing-hub-summary {
-    background: linear-gradient(90deg, rgba(124, 156, 219, 0.12), rgba(124, 156, 219, 0.02));
-    border-bottom: 1px solid rgba(204, 204, 204, 0.16);
-    color: rgba(227, 234, 248, 0.93);
-    font-size: 0.92rem;
-    letter-spacing: 0.04em;
-    line-height: 1.7;
-    padding: 1rem 1.2rem 0.72rem;
-    text-transform: uppercase;
-  }
-
-  .writing-hub-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    padding: 1rem;
-  }
-
-  .writing-hub-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    height: 100%;
-    padding: 1rem;
-  }
-
-  .writing-hub-meta,
-  .writing-hub-footer,
-  .writing-hub-tags {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .writing-hub-meta {
-    border-bottom: 1px dashed rgba(190, 201, 224, 0.38);
-    color: rgba(203, 216, 241, 0.92);
-    font-size: 0.7rem;
-    justify-content: space-between;
-    letter-spacing: 0.12em;
-    padding-bottom: 0.65rem;
-    text-transform: uppercase;
-  }
-
-  .writing-hub-title {
-    color: #ffffff;
-    font-size: 0.9rem;
-    line-height: 1.2;
-  }
-
-  .writing-hub-description {
-    color: rgba(223, 232, 249, 0.89);
-    flex: 1;
-    font-size: 0.92rem;
-    line-height: 1.7;
-  }
-
-  .writing-hub-tags span,
-  .writing-hub-fallback {
-    background: rgba(16, 24, 40, 0.56);
-    border: 1px solid rgba(201, 201, 201, 0.32);
-    color: rgba(218, 231, 255, 0.94);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    padding: 0.2rem 0.45rem;
-    text-transform: uppercase;
-  }
-
-  .writing-hub-link {
-    background: linear-gradient(90deg, rgba(130, 163, 225, 0.16), rgba(130, 163, 225, 0.04));
-    border: 1px solid rgba(215, 215, 215, 0.68);
-    color: var(--site-link-color);
-    letter-spacing: 0.12em;
-    padding: 0.55rem 0.8rem;
-    text-transform: uppercase;
-  }
-
-  .writing-hub-link:hover {
-    border-color: rgba(236, 236, 236, 0.82);
-    color: var(--site-link-hover-color);
-  }
-
-  .writing-hub-empty {
-    border-top: 1px solid rgba(186, 201, 226, 0.28);
-    color: rgba(222, 231, 248, 0.84);
-    font-size: 0.95rem;
-    letter-spacing: 0.08em;
-    margin: 1rem 1.1rem 0;
-    padding: 1rem 0.25rem 1.2rem;
-    text-transform: uppercase;
-  }
-
-  .writing-hub-empty-prompt {
-    color: #f0f0f0;
-  }
-</style>

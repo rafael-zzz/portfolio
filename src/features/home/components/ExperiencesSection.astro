@@ -2,6 +2,7 @@
 import type { Messages } from "@/i18n/schema";
 import SectionFrame from "@/shared/ui/SectionFrame.astro";
 import SectionHeader from "@/shared/ui/SectionHeader.astro";
+import { padCount } from "@/shared/lib/format";
 
 interface Props {
   copy: Messages["home"]["experience"];
@@ -11,20 +12,24 @@ const { copy } = Astro.props;
 ---
 
 <SectionFrame>
-  <SectionHeader title={copy.title} eyebrow={copy.eyebrow} />
+  <SectionHeader
+    title={copy.title}
+    eyebrow={copy.eyebrow}
+    meta={`TOTAL:${padCount(copy.places.length)}`}
+  />
 
   <div class="experience-grid">
     {
       copy.places.map((place) => (
         <article class="experience-card">
           <header class="experience-header">
-            <p class="experience-role font-['Departure_Mono']">{place.role}</p>
-            <p class="experience-company font-['Departure_Mono']">@ {place.company}</p>
-            <p class="experience-period font-['Departure_Mono']">{place.period}</p>
+            <h3 class="experience-role font-mono">{place.role}</h3>
+            <p class="experience-company font-mono">@ {place.company}</p>
+            <p class="experience-period font-mono">{place.period}</p>
           </header>
           <ul class="experience-list">
             {place.highlights.map((highlight) => (
-              <li class="font-['Departure_Mono']">{highlight}</li>
+              <li class="font-mono">{highlight}</li>
             ))}
           </ul>
         </article>
@@ -42,13 +47,17 @@ const { copy } = Astro.props;
   }
 
   .experience-card {
-    border: 1px solid rgba(215, 215, 215, 0.24);
-    background: linear-gradient(180deg, rgba(4, 8, 12, 0.82), rgba(9, 14, 22, 0.78));
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    border: 1px solid rgb(var(--color-hairline-rgb) / 0.24);
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-surface-rgb) / 0.82),
+      rgb(var(--color-surface-raised-rgb) / 0.78)
+    );
+    box-shadow: 0 0 0 1px rgb(var(--color-white-rgb) / 0.05) inset;
   }
 
   .experience-header {
-    border-bottom: 1px solid rgba(215, 215, 215, 0.18);
+    border-bottom: 1px solid rgb(var(--color-hairline-rgb) / 0.18);
     padding: 0.8rem 0.9rem;
   }
 
@@ -65,7 +74,7 @@ const { copy } = Astro.props;
   }
 
   .experience-period {
-    color: rgba(220, 220, 220, 0.76);
+    color: var(--color-ink-dim);
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     margin-top: 0.35rem;
@@ -82,7 +91,7 @@ const { copy } = Astro.props;
 
   .experience-list li {
     position: relative;
-    color: rgba(232, 245, 255, 0.88);
+    color: var(--color-ink-soft);
     font-size: 0.88rem;
     line-height: 1.65;
     padding-left: 1.25rem;

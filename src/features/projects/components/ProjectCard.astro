@@ -1,0 +1,52 @@
+---
+import type { Messages } from "@/i18n/schema";
+import type { ProjectCard } from "@/features/projects/model/projectCards";
+import { padCount } from "@/shared/lib/format";
+import RetroCard from "@/shared/ui/RetroCard.astro";
+import RetroButton from "@/shared/ui/RetroButton.astro";
+import RetroChip from "@/shared/ui/RetroChip.astro";
+import CardMeta from "@/shared/ui/CardMeta.astro";
+import CardMetaList from "@/shared/ui/CardMetaList.astro";
+
+interface Props {
+  card: ProjectCard;
+  copy: Pick<Messages["projects"]["page"], "repoLabel" | "roleLabel" | "statusLabel" | "yearLabel">;
+  /** 1-based position in the list being shown, and that list's length. */
+  position: number;
+  total: number;
+  /** h2 directly under a page title, h3 inside a home page section. */
+  headingLevel: "h2" | "h3";
+}
+
+const { card, copy, position, total, headingLevel: Heading } = Astro.props;
+---
+
+<RetroCard>
+  <article class="retro-card-body font-mono">
+    <CardMeta kicker={`./${card.slug}.sh`}>
+      <span>{padCount(position)}/{padCount(total)}</span>
+    </CardMeta>
+    <Heading class="retro-card-title font-wayfarers">{card.title}</Heading>
+    <p class="retro-card-copy">{card.summary}</p>
+    <CardMetaList
+      items={[
+        { term: copy.roleLabel, value: card.role },
+        { term: copy.statusLabel, value: card.status },
+        { term: copy.yearLabel, value: card.year },
+      ]}
+    />
+    <div class="retro-card-row">
+      {card.stack.map((item) => <RetroChip>{item}</RetroChip>)}
+    </div>
+    <div class="retro-card-row">
+      {
+        card.repoUrl && (
+          <RetroButton href={card.repoUrl} external>
+            {copy.repoLabel}
+          </RetroButton>
+        )
+      }
+      {card.isFallback && <RetroChip>EN</RetroChip>}
+    </div>
+  </article>
+</RetroCard>

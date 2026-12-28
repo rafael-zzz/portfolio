@@ -1,0 +1,15 @@
+---
+interface Props {
+  label: string;
+  /** Set when the empty state is the section frame's last child. */
+  last?: boolean;
+  class?: string;
+}
+
+const { label, last = false, class: className = "" } = Astro.props;
+---
+
+<div class:list={["retro-empty font-mono", last && "retro-empty--last", className]}>
+  <span class="retro-empty-prompt blink-cursor">C:\&gt;</span>
+  {label}
+</div>

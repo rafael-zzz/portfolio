@@ -1,4 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z, type RefinementCtx, type ZodObject, type ZodRawShape } from "astro/zod";
 
 const localeSchema = z.enum(["en", "pt", "de", "es"]);
 const baseLocalizedSchema = z.object({
@@ -7,26 +9,28 @@ const baseLocalizedSchema = z.object({
   sourceHash: z.string().min(1).optional(),
 });
 
-function withLocalizedSourceValidation<T extends z.ZodRawShape>(
-  schema: z.ZodObject<T>,
+function withLocalizedSourceValidation<T extends ZodRawShape>(
+  schema: ZodObject<T>,
   entryLabel: string,
 ) {
-  return schema.superRefine((value: z.infer<typeof schema>, context: z.RefinementCtx) => {
-    if (value.locale === "en") {
+  return schema.superRefine((value: z.infer<typeof schema>, context: RefinementCtx) => {
+    const localizedValue = value as z.infer<typeof baseLocalizedSchema>;
+
+    if (localizedValue.locale === "en") {
       return;
     }
 
-    if (!value.sourceSlug) {
+    if (!localizedValue.sourceSlug) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["sourceSlug"],
         message: `sourceSlug is required for localized ${entryLabel} entries.`,
       });
     }
 
-    if (!value.sourceHash) {
+    if (!localizedValue.sourceHash) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["sourceHash"],
         message: `sourceHash is required for localized ${entryLabel} entries.`,
       });
@@ -35,7 +39,7 @@ function withLocalizedSourceValidation<T extends z.ZodRawShape>(
 }
 
 const writingCollection = defineCollection({
-  type: "content",
+  loader: glob({ base: "./src/content/writing", pattern: "**/*.md" }),
   schema: withLocalizedSourceValidation(
     baseLocalizedSchema.extend({
       title: z.string().min(1),
@@ -51,7 +55,7 @@ const writingCollection = defineCollection({
 });
 
 const projectsCollection = defineCollection({
-  type: "content",
+  loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
   schema: withLocalizedSourceValidation(
     baseLocalizedSchema.extend({
       title: z.string().min(1),
@@ -62,7 +66,7 @@ const projectsCollection = defineCollection({
       year: z.coerce.number().int(),
       featured: z.boolean().default(false),
       sortOrder: z.coerce.number().int().default(0),
-      repoUrl: z.string().url().optional(),
+      repoUrl: z.url().optional(),
     }),
     "project",
   ),

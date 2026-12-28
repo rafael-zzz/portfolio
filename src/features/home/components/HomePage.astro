@@ -14,18 +14,33 @@ import CtaSection from "@/features/home/components/CtaSection.astro";
 interface Props {
   locale: Locale;
   copy: Messages["home"];
+  projectMetaCopy: Messages["projects"]["page"];
   writingEntries: WritingPreview[];
+  writingTotal: number;
   projectCards: ProjectCard[];
+  projectTotal: number;
 }
 
-const { locale, copy, writingEntries, projectCards } = Astro.props;
+const { locale, copy, projectMetaCopy, writingEntries, writingTotal, projectCards, projectTotal } =
+  Astro.props;
 ---
 
 <IntroSection copy={copy.hero} />
 <MotionStrip terms={copy.motion.first} animationClass="animate-marquee1" />
-<ProjectsSection copy={copy.featuredProjects} locale={locale} projects={projectCards} />
+<ProjectsSection
+  copy={copy.featuredProjects}
+  metaCopy={projectMetaCopy}
+  locale={locale}
+  projects={projectCards}
+  total={projectTotal}
+/>
 <SkillsSection copy={copy.skills} />
 <MotionStrip terms={copy.motion.second} animationClass="animate-marquee2" />
 <ExperiencesSection copy={copy.experience} />
-<WritingPreviewSection copy={copy.featuredWriting} locale={locale} entries={writingEntries} />
+<WritingPreviewSection
+  copy={copy.featuredWriting}
+  locale={locale}
+  entries={writingEntries}
+  total={writingTotal}
+/>
 <CtaSection copy={copy.cta} />

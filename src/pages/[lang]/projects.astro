@@ -22,6 +22,8 @@ const pageData = await getProjectsPageData(maybeLocale);
   routeKey="projects"
   messages={pageData.messages}
   routeMeta={pageData.routeMeta}
+  head={pageData.head}
+  sidebar={pageData.sidebar}
 >
   <ProjectsHubPage
     copy={pageData.messages.projects.page}

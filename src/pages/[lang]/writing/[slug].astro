@@ -27,6 +27,8 @@ const pageData = await getWritingPageData(maybeLocale, slug);
 if (!pageData) {
   return Astro.redirect("/en/writing");
 }
+
+const { Content } = pageData;
 ---
 
 <SiteLayout
@@ -34,11 +36,17 @@ if (!pageData) {
   routeKey="writing"
   messages={pageData.messages}
   routeMeta={pageData.routeMeta}
+  head={pageData.head}
+  sidebar={pageData.sidebar}
+  toc={pageData.toc}
 >
   <WritingEntrySection
     entry={pageData.entry}
     fallbackCopy={pageData.messages.contentFallback}
-    tagsLabel={pageData.messages.writing.page.tagsLabel}
+    copy={pageData.messages.writing.page}
     issueNumber={pageData.issueNumber}
-  />
+    readingMinutes={pageData.readingMinutes}
+  >
+    <Content />
+  </WritingEntrySection>
 </SiteLayout>

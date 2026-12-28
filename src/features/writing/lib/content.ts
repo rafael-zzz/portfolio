@@ -1,20 +1,20 @@
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import type { Locale } from "@/i18n";
 import {
   createLocalizedContent,
   type LocalizedContent,
   resolveLocalizedEntries,
 } from "@/shared/lib/localizedContent";
-import { getContentSlug, getSourceSlug } from "@/shared/lib/contentSlug";
+import { getContentSlug, getSourceSlug, normalizeContentEntryId } from "@/shared/lib/contentSlug";
 
 export type WritingEntry = CollectionEntry<"writing">;
 
-function matchesRouteSlug(entrySlug: string, locale: Locale, routeSlug: string): boolean {
-  if (getContentSlug(locale, entrySlug) === routeSlug) {
+function matchesRouteSlug(entryId: string, locale: Locale, routeSlug: string): boolean {
+  if (getContentSlug(locale, entryId) === routeSlug) {
     return true;
   }
 
-  return entrySlug === routeSlug;
+  return normalizeContentEntryId(entryId) === routeSlug;
 }
 
 function sortByDateDesc(left: WritingEntry, right: WritingEntry): number {
@@ -45,8 +45,7 @@ export async function getWritingEntryBySlug(
 ): Promise<WritingEntry | undefined> {
   const entries = await getCollection(
     "writing",
-    ({ data, slug: entrySlug }) =>
-      data.locale === locale && !data.draft && matchesRouteSlug(entrySlug, locale, slug),
+    ({ data, id }) => data.locale === locale && !data.draft && matchesRouteSlug(id, locale, slug),
   );
 
   return entries[0];
@@ -82,4 +81,13 @@ export async function getLocalizedWritingEntries(
   const localizedEntries =
     locale === "en" ? canonicalEntries : await getPublishedWritingEntries(locale);
   return resolveLocalizedEntries(locale, canonicalEntries, localizedEntries, getSourceSlug);
+}
+
+/**
+ * Lives here, not in the page component, so the model can hand the heading
+ * list to the sidebar and the body to the article from one render.
+ */
+export async function renderWritingEntry(entry: WritingEntry) {
+  const { Content, headings } = await render(entry);
+  return { Content, headings };
 }

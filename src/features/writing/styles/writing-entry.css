@@ -1,0 +1,757 @@
+/*
+ * Writing entry: the masthead around an article and the prose styles for the
+ * rendered markdown inside .writing-post-content. A plain stylesheet rather
+ * than a scoped <style>, because nearly every rule targets markup the markdown
+ * renderer produces, which a component's scoped styles cannot reach.
+ */
+
+.writing-terminal-shell {
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(var(--color-surface-blue-rgb) / 0.88),
+      rgb(var(--color-surface-blue-rgb) / 0.34)
+    ),
+    rgb(var(--color-surface-rgb) / 0.94);
+  border: 1px solid rgb(var(--color-hairline-rgb) / 0.34);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.9rem 1rem 0;
+  padding: 0.5rem 0.7rem 0.52rem;
+}
+
+.writing-terminal-label {
+  color: rgb(var(--color-ink-blue-rgb) / 0.96);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.writing-terminal-command {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.97);
+  font-size: 0.63rem;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+/* Only offered where the two widths differ; see the 1024px block below. */
+.writing-width-toggle {
+  display: none;
+}
+
+.writing-width-button {
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / var(--alpha-border));
+  color: rgb(var(--color-ink-blue-rgb) / 0.96);
+  cursor: pointer;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.35rem 0.55rem;
+  text-transform: uppercase;
+}
+
+.writing-width-button:hover {
+  background: rgb(var(--color-wash-rgb) / 0.2);
+}
+
+.writing-width-button:focus-visible {
+  outline: 2px solid var(--color-retro-primary);
+  outline-offset: 2px;
+}
+
+:root:not([data-reading-narrow]) .writing-width-to-full,
+:root[data-reading-narrow] .writing-width-to-narrow {
+  display: none;
+}
+
+.writing-zine-masthead {
+  background:
+    linear-gradient(90deg, rgb(var(--color-wash-rgb) / 0.16), rgb(var(--color-wash-rgb) / 0.03)),
+    rgb(var(--color-surface-rgb) / 0.94);
+  border: 1px solid rgb(var(--color-hairline-rgb) / var(--alpha-divider));
+  margin: 0.5rem 1rem 0;
+  overflow: hidden;
+  padding: 0.85rem 0.95rem 0.95rem;
+  position: relative;
+}
+
+.writing-zine-masthead::after {
+  border-bottom: 1px dashed rgb(var(--color-hairline-blue-rgb) / 0.56);
+  bottom: 0.45rem;
+  content: "";
+  left: 0.9rem;
+  position: absolute;
+  right: 0.9rem;
+}
+
+.writing-zine-kicker {
+  color: rgb(var(--color-ink-blue-rgb) / 0.95);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.writing-zine-grid {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.95);
+  display: grid;
+  gap: 0.35rem 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  margin-top: 0.66rem;
+  text-transform: uppercase;
+}
+
+.writing-zine-grid span,
+.writing-zine-grid time {
+  border: 1px dashed rgb(var(--color-hairline-blue-rgb) / 0.42);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  padding: 0.26rem 0.4rem;
+}
+
+/* A full sentence, so sentence case: uppercase is kept for the labels around it. */
+.writing-zine-description {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.88);
+  font-family: var(--font-code);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0.74rem 0 0.95rem;
+}
+
+.writing-tags {
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-wash-rgb) / 0.09),
+    rgb(var(--color-wash-rgb) / 0.02)
+  );
+  border-bottom: 1px solid rgb(var(--color-hairline-rgb) / 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0 1rem;
+  padding: 0.8rem 0.1rem 0.9rem;
+}
+
+.writing-tags-label {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.87);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.writing-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.writing-post-content {
+  --writing-font-scale: 1;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-surface-rgb) / 0.92),
+    rgb(var(--color-surface-raised-rgb) / 0.97)
+  );
+  border: 1px solid rgb(var(--color-hairline-rgb) / 0.24);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--color-hairline-rgb) / 0.07),
+    0 0 0 1px rgb(var(--color-wash-rgb) / 0.05);
+  color: rgb(var(--color-ink-blue-rgb) / 0.95);
+  counter-reset: terminal-section terminal-subsection;
+  font-family: var(--font-code);
+  font-size: calc(1.0625rem * var(--writing-font-scale));
+  line-height: 1.75;
+  /* Same side margins as the masthead above, so both share their edges. */
+  margin: 1rem 1rem 1.2rem;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  padding: 1.75rem clamp(1rem, 2.6vw, 2.25rem) 2.25rem;
+  /* Its own stacking context, so the scanlines below stay between background and text. */
+  isolation: isolate;
+  position: relative;
+}
+
+.writing-post-content::before {
+  background: repeating-linear-gradient(
+    180deg,
+    rgb(var(--color-white-rgb) / 0.045) 0,
+    rgb(var(--color-white-rgb) / 0.045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.writing-post-content > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * The display face is decorative, so it stops at h2. Deeper headings use the
+ * body face and step down in size, which keeps long ones legible.
+ */
+.writing-post-content :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-ink);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0;
+  margin-top: 2em;
+  scroll-margin-top: 5rem;
+  text-wrap: balance;
+}
+
+.writing-post-content :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.writing-post-content h1 {
+  font-size: 1.35em;
+}
+
+.writing-post-content h2 {
+  border-top: 1px solid rgb(var(--color-hairline-blue-rgb) / var(--alpha-faint));
+  counter-increment: terminal-section;
+  counter-reset: terminal-subsection;
+  font-size: 1.2em;
+  padding-top: 1.3em;
+}
+
+/* Nothing above to separate from, or a rule is already there. */
+.writing-post-content > h2:first-child,
+.writing-post-content hr + h2 {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.writing-post-content h2::before,
+.writing-post-content h3::before {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.86);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  margin-right: 0.6em;
+}
+
+.writing-post-content h2::before {
+  content: counter(terminal-section);
+}
+
+.writing-post-content h3 {
+  counter-increment: terminal-subsection;
+  font-size: 1.08em;
+}
+
+.writing-post-content h3::before {
+  content: counter(terminal-section) "." counter(terminal-subsection);
+}
+
+.writing-post-content h4 {
+  font-size: 1em;
+}
+
+/* Entries use these for running text, so they read as body copy. */
+.writing-post-content :is(h5, h6) {
+  color: inherit;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+
+/* A heading belongs to what follows it, so the gap below is always the smaller one. */
+.writing-post-content :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.85rem;
+}
+
+.writing-post-content p {
+  margin-bottom: 0;
+  margin-top: 1.25em;
+  text-wrap: pretty;
+}
+
+.writing-post-content ul,
+.writing-post-content ol {
+  margin-bottom: 0;
+  margin-top: 1.25em;
+  padding-left: 1.6em;
+}
+
+/* Tailwind's reset removes list markers. */
+.writing-post-content ul {
+  list-style: square;
+}
+
+.writing-post-content ol {
+  list-style: decimal;
+}
+
+.writing-post-content li::marker {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.8);
+}
+
+.writing-post-content li > :is(ul, ol) {
+  margin-top: 0.6em;
+}
+
+.writing-post-content li + li {
+  margin-top: 0.6em;
+}
+
+.writing-post-content li > :first-child {
+  margin-top: 0;
+}
+
+.writing-post-content a {
+  color: var(--site-link-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.writing-post-content a:hover {
+  color: var(--site-link-hover-color);
+}
+
+.writing-post-content strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.writing-post-content blockquote {
+  background:
+    linear-gradient(90deg, rgb(var(--color-wash-rgb) / 0.28), rgb(var(--color-wash-rgb) / 0.08)),
+    rgb(var(--color-surface-blue-rgb) / 0.76);
+  border-left: 3px solid rgb(var(--color-hairline-blue-rgb) / 0.64);
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  padding: 0.9rem 0.95rem;
+}
+
+.writing-post-content blockquote p:first-child {
+  margin-top: 0;
+}
+
+.writing-post-content blockquote.md-callout {
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.36);
+  border-left-width: 4px;
+  padding-top: 1.9rem;
+  position: relative;
+}
+
+.writing-post-content blockquote.md-callout::before {
+  color: rgb(var(--color-ink-blue-rgb) / 0.95);
+  content: attr(data-callout);
+  font-size: 0.68em;
+  font-weight: 600;
+  left: 0.9rem;
+  letter-spacing: 0.16em;
+  position: absolute;
+  text-transform: uppercase;
+  top: 0.6rem;
+}
+
+.writing-post-content blockquote.md-callout-note,
+.writing-post-content blockquote.md-callout-info {
+  background: rgb(var(--color-surface-blue-rgb) / 0.75);
+  border-left-color: rgb(var(--color-hairline-blue-rgb) / 0.82);
+}
+
+.writing-post-content blockquote.md-callout-tip {
+  background: rgb(var(--color-tip-surface-rgb) / 0.75);
+  border-left-color: rgb(var(--color-tip-rgb) / 0.86);
+}
+
+.writing-post-content blockquote.md-callout-warning,
+.writing-post-content blockquote.md-callout-caution {
+  background: rgb(var(--color-warn-surface-rgb) / 0.74);
+  border-left-color: rgb(var(--color-warn-rgb) / 0.82);
+}
+
+.writing-post-content blockquote.md-callout-danger {
+  background: rgb(var(--color-danger-surface-rgb) / 0.75);
+  border-left-color: rgb(var(--color-danger-rgb) / 0.8);
+}
+
+.writing-post-content code {
+  background: rgb(var(--color-wash-rgb) / 0.16);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: rgb(var(--color-ink-blue-rgb) / 0.97);
+  font-family: var(--font-code);
+  font-size: 0.92em;
+  padding: 0.1em 0.3em;
+}
+
+.writing-post-content pre {
+  background: rgb(var(--color-surface-rgb) / 0.96);
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.32);
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  overflow-x: auto;
+  padding: 0.85rem;
+  position: relative;
+}
+
+.writing-post-content pre::before {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.93);
+  content: "code";
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  left: 0.75rem;
+  letter-spacing: 0.14em;
+  position: absolute;
+  text-transform: uppercase;
+  top: 0.4rem;
+}
+
+.writing-post-content pre code {
+  background: transparent;
+  display: block;
+  font-family: var(--font-code);
+  font-size: 0.86em;
+  line-height: 1.65;
+  padding: 0.8rem 0 0;
+  white-space: pre;
+}
+
+.writing-post-content hr {
+  border: 0;
+  border-top: 1px dashed rgb(var(--color-hairline-blue-rgb) / 0.5);
+  margin-bottom: 0;
+  margin-top: 2.25em;
+}
+
+.writing-post-content table {
+  border-collapse: collapse;
+  display: block;
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  max-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.writing-post-content th,
+.writing-post-content td {
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.34);
+  padding: 0.42rem 0.58rem;
+  text-align: left;
+}
+
+.writing-post-content th {
+  background: rgb(var(--color-surface-blue-rgb) / 0.9);
+  color: rgb(var(--color-ink-blue-rgb) / 0.95);
+  letter-spacing: 0.03em;
+}
+
+.writing-post-content details {
+  background: rgb(var(--color-surface-blue-rgb) / 0.76);
+  border: 1px dashed rgb(var(--color-hairline-blue-rgb) / 0.38);
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  padding: 0.8rem 0.9rem;
+}
+
+.writing-post-content summary {
+  color: rgb(var(--color-ink-blue-rgb) / 0.93);
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.writing-post-content details > :not(summary) {
+  margin-top: 0.7rem;
+}
+
+.writing-post-content .md-glossary {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(var(--color-surface-blue-rgb) / 0.96),
+      rgb(var(--color-surface-rgb) / 0.94)
+    ),
+    rgb(var(--color-surface-rgb) / 0.96);
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--color-ink-blue-rgb) / 0.06),
+    0 0 0 1px rgb(var(--color-wash-rgb) / 0.08);
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  padding: 2rem 0.95rem 0.95rem;
+  position: relative;
+}
+
+.writing-post-content .md-glossary::before {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.88);
+  content: "glossary://expand";
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  left: 0.95rem;
+  letter-spacing: 0.16em;
+  position: absolute;
+  text-transform: uppercase;
+  top: 0.55rem;
+}
+
+.writing-post-content .md-glossary-item {
+  background:
+    linear-gradient(90deg, rgb(var(--color-wash-rgb) / 0.14), rgb(var(--color-wash-rgb) / 0.02)),
+    rgb(var(--color-surface-raised-rgb) / 0.92);
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.28);
+  margin-top: 0;
+  padding: 0.5rem 0.8rem;
+}
+
+.writing-post-content .md-glossary-item[open] {
+  border-color: rgb(var(--color-hairline-blue-rgb) / 0.48);
+  box-shadow: 0 0 0 1px rgb(var(--color-hairline-blue-rgb) / 0.08);
+}
+
+.writing-post-content .md-glossary-item > summary {
+  align-items: center;
+  color: rgb(var(--color-ink-blue-rgb) / 0.98);
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.95em;
+  list-style: none;
+}
+
+.writing-post-content .md-glossary-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.writing-post-content .md-glossary-item > summary::before {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.9);
+  content: "[+]";
+  font-family: var(--font-mono);
+  font-weight: 400;
+  flex: 0 0 auto;
+  font-size: 0.88em;
+  letter-spacing: 0.12em;
+}
+
+.writing-post-content .md-glossary-item[open] > summary::before {
+  content: "[-]";
+}
+
+.writing-post-content .md-glossary-item > .md-glossary-copy {
+  color: rgb(var(--color-ink-blue-rgb) / 0.94);
+  font-size: 0.95em;
+  line-height: 1.72;
+}
+
+.writing-post-content img {
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.36);
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  max-width: 100%;
+}
+
+.writing-post-content figure.md-figure {
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.36);
+  margin-bottom: 0;
+  margin-top: 1.5em;
+  max-width: 100%;
+}
+
+.writing-post-content figure.md-figure a {
+  display: block;
+}
+
+.writing-post-content figure.md-figure img {
+  border: 0;
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.writing-post-content figure.md-figure .md-figcaption {
+  background: rgb(var(--color-surface-blue-rgb) / 0.93);
+  border-top: 1px dashed rgb(var(--color-hairline-blue-rgb) / 0.6);
+  color: rgb(var(--color-ink-blue-rgb) / 0.95);
+  font-size: 0.82em;
+  line-height: 1.5;
+  padding: 0.5rem 0.75rem;
+}
+
+.writing-post-content ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.writing-post-content li.task-list-item {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.writing-post-content li.task-list-item input[type="checkbox"] {
+  accent-color: var(--color-retro-primary);
+  margin-top: 0.34rem;
+}
+
+.writing-post-content .footnotes {
+  border-top: 1px dashed rgb(var(--color-hairline-blue-rgb) / 0.42);
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+}
+
+.writing-post-content .zine-pull {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-wash-rgb) / 0.2),
+    rgb(var(--color-wash-rgb) / 0.04)
+  );
+  border-inline: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.4);
+  color: rgb(var(--color-ink-blue-rgb) / 0.97);
+  font-family: var(--font-display);
+  font-size: 1.06em;
+  letter-spacing: 0.02em;
+  margin: 1.2rem 0;
+  padding: 0.75rem 0.95rem;
+  text-align: center;
+}
+
+.writing-post-content .zine-gloss {
+  color: rgb(var(--color-hairline-blue-rgb) / 0.9);
+  font-family: var(--font-code);
+  font-size: 0.85em;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+
+.writing-post-content [data-size="xs"] {
+  font-size: 0.78em;
+}
+
+.writing-post-content [data-size="sm"] {
+  font-size: 0.9em;
+}
+
+.writing-post-content [data-size="lg"] {
+  font-size: 1.12em;
+}
+
+.writing-post-content [data-size="xl"] {
+  font-size: 1.28em;
+}
+
+.writing-post-content [data-align="center"] {
+  text-align: center;
+}
+
+.writing-post-content [data-align="right"] {
+  text-align: right;
+}
+
+.writing-post-content .md-lead {
+  color: rgb(var(--color-ink-blue-rgb) / 0.99);
+  font-size: 1.08em;
+  letter-spacing: 0.015em;
+}
+
+.writing-post-content .md-muted {
+  opacity: 0.78;
+}
+
+.writing-post-content .md-chip {
+  background: rgb(var(--color-surface-blue-rgb) / 0.55);
+  border: 1px solid rgb(var(--color-hairline-blue-rgb) / 0.5);
+  color: rgb(var(--color-ink-blue-rgb) / 0.96);
+  display: inline-block;
+  font-size: 0.74em;
+  letter-spacing: 0.12em;
+  padding: 0.15em 0.45em;
+  text-transform: uppercase;
+}
+
+/* The full-width column makes long lines here; larger type and leading offset that. */
+@media (min-width: 1024px) {
+  .writing-post-content {
+    font-size: calc(1.125rem * var(--writing-font-scale));
+    line-height: 1.85;
+  }
+
+  .writing-width-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  :root[data-reading-narrow] .writing-post-content {
+    font-size: calc(1.0625rem * var(--writing-font-scale));
+    line-height: 1.75;
+    margin-inline: auto;
+    max-width: 74ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .writing-tags {
+    margin-inline: 0.8rem;
+  }
+
+  .writing-terminal-shell {
+    gap: 0.38rem;
+    margin: 0.8rem 0.8rem 0;
+    padding: 0.42rem 0.56rem;
+  }
+
+  .writing-terminal-label,
+  .writing-terminal-command {
+    font-size: 0.62rem;
+  }
+
+  .writing-zine-masthead {
+    margin: 0.45rem 0.8rem 0;
+    padding-inline: 0.75rem;
+  }
+
+  .writing-zine-description {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .writing-post-content {
+    font-size: calc(0.97rem * var(--writing-font-scale));
+    line-height: 1.7;
+    margin: 0.9rem 0.8rem 1rem;
+    padding: 1.25rem 0.8rem 1.5rem;
+  }
+
+  .writing-post-content h2 {
+    font-size: 1.12em;
+  }
+
+  .writing-post-content h3 {
+    font-size: 1.05em;
+  }
+
+  .writing-post-content .md-glossary {
+    padding: 1.9rem 0.75rem 0.75rem;
+  }
+
+  .writing-post-content .md-glossary::before {
+    left: 0.75rem;
+  }
+
+  .writing-post-content .md-glossary-item {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .writing-post-content .md-glossary-item > summary {
+    gap: 0.45rem;
+  }
+}

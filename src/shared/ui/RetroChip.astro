@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** "dashed" matches the zine masthead's dashed rules on writing entries. */
+  variant?: "solid" | "dashed";
+  class?: string;
+}
+
+const { variant = "solid", class: className = "" } = Astro.props;
+---
+
+<span class:list={["retro-chip", variant === "dashed" && "retro-chip--dashed", className]}>
+  <slot />
+</span>

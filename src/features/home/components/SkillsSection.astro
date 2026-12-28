@@ -2,7 +2,7 @@
 import type { Messages } from "@/i18n/schema";
 import SectionFrame from "@/shared/ui/SectionFrame.astro";
 import SectionHeader from "@/shared/ui/SectionHeader.astro";
-import LearningToggle from "@/features/home/islands/LearningToggle";
+import { padCount } from "@/shared/lib/format";
 import { coreSkills, learningSkills } from "@/features/home/model/skillsCatalog";
 
 interface Props {
@@ -13,34 +13,61 @@ const { copy } = Astro.props;
 ---
 
 <SectionFrame>
-  <SectionHeader title={copy.title} eyebrow={copy.eyebrow} />
+  <SectionHeader
+    title={copy.title}
+    eyebrow={copy.eyebrow}
+    meta={`MOD:${padCount(coreSkills.length + learningSkills.length)}`}
+  />
 
-  <div class="skills-container md:grid">
+  <ul class="skills-grid">
     {
       coreSkills.map((skill) => (
-        <div class="skill-card hover-glow">
-          <span class="skill-module-id">MOD_{skill.id}</span>
-          <p class="text-l font-['Departure_Mono'] skill-title">&gt; {skill.name}</p>
-        </div>
+        <li class="skill-card hover-glow">
+          <span class="skill-module-id font-mono">MOD_{skill.id}</span>
+          <p class="font-mono skill-title">&gt; {copy.items[skill.key]}</p>
+        </li>
       ))
     }
-  </div>
+  </ul>
 
-  <LearningToggle client:load label={copy.learningLabel} items={learningSkills} />
+  {/* A native disclosure: no client JavaScript, open by default as before. */}
+  <details class="learning-panel" open>
+    <summary
+      class="learning-toggle hover-glow font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-retro-primary"
+    >
+      {copy.learningLabel}
+    </summary>
+    <ul class="skills-grid">
+      {
+        learningSkills.map((skill) => (
+          <li class="skill-card hover-glow">
+            <span class="skill-module-id font-mono">MOD_{skill.id}</span>
+            <p class="font-mono skill-title">&gt; {copy.items[skill.key]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
 </SectionFrame>
 
 <style>
-  :global(.skills-container) {
+  .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 0.7rem;
+    list-style: none;
+    margin: 0;
     padding: 1rem;
   }
 
-  :global(.skill-card) {
-    background: linear-gradient(180deg, rgba(5, 9, 15, 0.86), rgba(9, 15, 22, 0.8));
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 0 0 1px rgba(215, 215, 215, 0.08) inset;
+  .skill-card {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-surface-rgb) / 0.86),
+      rgb(var(--color-surface-raised-rgb) / 0.8)
+    );
+    border: 1px solid rgb(var(--color-white-rgb) / var(--alpha-faint));
+    box-shadow: 0 0 0 1px rgb(var(--color-hairline-rgb) / 0.08) inset;
     overflow: hidden;
     transition:
       transform 0.2s ease,
@@ -52,43 +79,65 @@ const { copy } = Astro.props;
     cursor: default;
   }
 
-  :global(.skill-module-id) {
+  .skill-module-id {
     position: absolute;
     top: 0.45rem;
     left: 0.45rem;
-    color: rgba(220, 220, 220, 0.55);
-    font-family: "Departure Mono", monospace;
+    color: var(--color-ink-faint);
     font-size: 0.55rem;
     letter-spacing: 0.16em;
   }
 
-  :global(.skill-card:hover) {
+  .skill-card:hover {
     transform: translateY(-2px);
     border-color: var(--site-accent-color);
-    background: linear-gradient(180deg, rgba(8, 14, 22, 0.9), rgba(12, 20, 30, 0.85));
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-surface-rgb) / 0.9),
+      rgb(var(--color-surface-raised-rgb) / 0.85)
+    );
   }
 
-  :global(.skill-title) {
-    color: #ffffff;
+  .skill-title {
+    color: var(--color-ink);
     font-size: 0.85rem;
     letter-spacing: 0.06em;
     margin-top: 0.5rem;
   }
 
-  :global(.learning-toggle) {
-    background: linear-gradient(180deg, rgba(4, 8, 12, 0.92), rgba(8, 13, 20, 0.92));
-    border: 1px solid rgba(215, 215, 215, 0.32);
-    color: #ffffff;
-    width: calc(100% - 2rem);
-    margin: 0 1rem 1rem;
-    text-align: center;
-    padding: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+  .learning-toggle {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-surface-rgb) / 0.92),
+      rgb(var(--color-surface-raised-rgb) / 0.92)
+    );
+    border: 1px solid rgb(var(--color-hairline-rgb) / var(--alpha-divider));
+    color: var(--color-ink);
     cursor: pointer;
+    display: block;
+    letter-spacing: 0.14em;
+    list-style: none;
+    margin: 0 1rem 1rem;
+    padding: 0.9rem;
+    text-align: center;
+    text-transform: uppercase;
   }
 
-  :global(.learning-content) {
-    transition: max-height 0.2s ease-out;
+  .learning-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The same [+] / [-] markers the article glossary uses. */
+  .learning-toggle::before {
+    color: var(--site-accent-color);
+    content: "[+] ";
+  }
+
+  .learning-panel[open] > .learning-toggle::before {
+    content: "[-] ";
+  }
+
+  .learning-panel > .skills-grid {
+    padding-top: 0;
   }
 </style>

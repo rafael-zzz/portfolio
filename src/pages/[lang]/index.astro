@@ -22,11 +22,16 @@ const pageData = await getHomePageData(maybeLocale);
   routeKey="home"
   messages={pageData.messages}
   routeMeta={pageData.routeMeta}
+  head={pageData.head}
+  sidebar={pageData.sidebar}
 >
   <HomePage
     locale={pageData.locale}
     copy={pageData.messages.home}
+    projectMetaCopy={pageData.messages.projects.page}
     writingEntries={pageData.writingEntries}
+    writingTotal={pageData.writingTotal}
     projectCards={pageData.projectCards}
+    projectTotal={pageData.projectTotal}
   />
 </SiteLayout>

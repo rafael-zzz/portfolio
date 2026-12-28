@@ -17,4 +17,19 @@ describe("localized messages", () => {
     expect(es.footer.rightsReserved.length).toBeGreaterThan(0);
     expect(es.projects.page.summary.length).toBeGreaterThan(0);
   });
+
+  it("translates the music player and skill names instead of falling back", () => {
+    const en = getMessages("en");
+
+    for (const locale of ["pt", "de", "es"] as const) {
+      const messages = getMessages(locale);
+
+      expect(messages.player.openLabel).not.toBe(en.player.openLabel);
+      expect(messages.player.readyText).not.toBe(en.player.readyText);
+      expect(messages.home.skills.items.networkSecurity).not.toBe(
+        en.home.skills.items.networkSecurity,
+      );
+      expect(messages.sidebar.tocTitle).not.toBe(en.sidebar.tocTitle);
+    }
+  });
 });

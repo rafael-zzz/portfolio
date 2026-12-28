@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  /** "wash" adds the blue gradient fill the writing hub uses. */
+  variant?: "outline" | "wash";
+  class?: string;
+}
+
+const { href, external = false, variant = "outline", class: className = "" } = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  class:list={["retro-button", variant === "wash" && "retro-button--wash", className]}
+>
+  <slot />
+</a>

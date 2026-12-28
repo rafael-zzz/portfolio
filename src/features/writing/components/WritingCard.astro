@@ -1,0 +1,36 @@
+---
+import type { WritingPreview } from "@/features/writing/model/writingPreviews";
+import { padCount } from "@/shared/lib/format";
+import RetroCard from "@/shared/ui/RetroCard.astro";
+import RetroButton from "@/shared/ui/RetroButton.astro";
+import RetroChip from "@/shared/ui/RetroChip.astro";
+import CardMeta from "@/shared/ui/CardMeta.astro";
+
+interface Props {
+  entry: WritingPreview;
+  readMoreLabel: string;
+  /** h2 directly under a page title, h3 inside a home page section. */
+  headingLevel: "h2" | "h3";
+}
+
+const { entry, readMoreLabel, headingLevel: Heading } = Astro.props;
+---
+
+<RetroCard>
+  <article class="retro-card-body font-mono">
+    <CardMeta
+      kicker={`ISS:${padCount(entry.issueNumber)}`}
+      datetime={entry.publishedAt.toISOString()}
+      dateLabel={entry.publishedDateLabel}
+    />
+    <Heading class="retro-card-title font-wayfarers">{entry.title}</Heading>
+    <p class="retro-card-copy">{entry.description}</p>
+    <div class="retro-card-row">
+      {entry.tags.map((tag) => <RetroChip>{tag}</RetroChip>)}
+    </div>
+    <div class="retro-card-row">
+      <RetroButton variant="wash" href={entry.href}>{readMoreLabel}</RetroButton>
+      {entry.isFallback && <RetroChip>EN</RetroChip>}
+    </div>
+  </article>
+</RetroCard>

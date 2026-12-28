@@ -2,13 +2,27 @@
 interface Props {
   title: string;
   eyebrow?: string;
+  /**
+   * Sections are h2 by default. Pass "h1" where the header is the page title
+   * (both hubs and the writing entry), and "p" where the section already holds
+   * the page's h1 (the home hero), so the label never outranks it.
+   */
+  as?: "h1" | "h2" | "p";
+  /**
+   * Short status readout for the header's right corner, e.g. "TOTAL:03".
+   * It should say something about this section; leave it out otherwise.
+   */
+  meta?: string;
   class?: string;
 }
 
-const { title, eyebrow, class: className = "" } = Astro.props;
+const { title, eyebrow, as: Heading = "h2", meta, class: className = "" } = Astro.props;
 ---
 
 <div class:list={["section-header-wrap", className]}>
-  {eyebrow && <p class="font-['Departure_Mono'] section-header-eyebrow">{eyebrow}</p>}
-  <h1 class="font-['Departure_Mono'] section-header-title">{title}</h1>
+  <div class="section-header-top">
+    {eyebrow && <p class="font-mono section-header-eyebrow">{eyebrow}</p>}
+    {meta && <p class="font-mono section-header-meta">{meta}</p>}
+  </div>
+  <Heading class="font-mono section-header-title">{title}</Heading>
 </div>

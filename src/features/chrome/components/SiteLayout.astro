@@ -8,15 +8,27 @@ import { ClientRouter } from "astro:transitions";
 import { HTML_LANG_BY_LOCALE, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/schema";
 import type { LocalizedRouteMeta, RouteKey } from "@/i18n/routes";
+import type { SidebarData } from "@/features/chrome/model/sidebarData";
+import type { TocItem } from "@/features/writing/model/tableOfContents";
+import type { PageHead } from "@/shared/lib/pageHead";
 
 interface Props {
   locale: Locale;
   routeKey: RouteKey;
   messages: Messages;
   routeMeta: LocalizedRouteMeta;
+  head: PageHead;
+  sidebar: SidebarData;
+  /** Article headings for the sidebar's "on this page" list. Articles only. */
+  toc?: TocItem[];
 }
 
-const { locale, routeKey, messages, routeMeta } = Astro.props;
+const { locale, routeKey, messages, routeMeta, head, sidebar, toc = [] } = Astro.props;
+
+// The music player persists across navigations, locale switches included, so it
+// cannot take its labels from its own markup. It reads them from a body
+// attribute, which the custom swap below copies onto the live body every time.
+const playerCopy = JSON.stringify(messages.player);
 ---
 
 <html
@@ -25,18 +37,33 @@ const { locale, routeKey, messages, routeMeta } = Astro.props;
 >
   <head>
     <ClientRouter />
+    {
+      /* Before first paint, so a collapsed sidebar or narrow article never flashes in the default state. The swap keeps it after that. */
+    }
+    <script is:inline>
+      try {
+        document.documentElement.toggleAttribute(
+          "data-sidebar-collapsed",
+          localStorage.getItem("sidebarCollapsed") === "true",
+        );
+        document.documentElement.toggleAttribute(
+          "data-reading-narrow",
+          localStorage.getItem("readingNarrow") === "true",
+        );
+      } catch {
+        /* Storage blocked: the defaults apply. */
+      }
+    </script>
     <SiteHead
       locale={locale}
-      headCopy={messages.head}
+      head={head}
+      siteName={messages.head.title}
       canonicalPath={routeMeta.canonicalPath}
       languagePaths={routeMeta.languagePaths}
       xDefaultPath={routeMeta.xDefaultPath}
     />
-    <style is:global>
-      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
-    </style>
   </head>
-  <body class="text-white bg-black">
+  <body data-stereo-copy={playerCopy}>
     <div class="retro-grid-bg"></div>
     <div class="scanline"></div>
     <div class="crt-overlay"></div>
@@ -46,93 +73,92 @@ const { locale, routeKey, messages, routeMeta } = Astro.props;
       copy={messages.navigation}
       languagePaths={routeMeta.languagePaths}
     />
-    <Sidebar locale={locale} copy={messages.sidebar} />
-    <div class="lg:pl-48">
-      <main class="mx-auto max-w-7xl px-4 pt-32 md:pt-24 sm:pt-20">
-        <nav-interceptor>
-          <slot />
-        </nav-interceptor>
+    <Sidebar
+      locale={locale}
+      routeKey={routeKey}
+      currentPath={routeMeta.canonicalPath}
+      copy={messages.sidebar}
+      data={sidebar}
+      toc={toc}
+    />
+    <div class="lg:pl-[var(--sidebar-offset)]">
+      <main class="mx-auto max-w-7xl px-4 pt-24">
+        <slot />
       </main>
       <FooterBar copy={messages.footer} />
     </div>
-    <MusicPlayer transition:persist />
+    <MusicPlayer copy={messages.player} />
 
     <script>
-      import { navigate } from "astro:transitions/client";
+      import { swapFunctions, type TransitionBeforeSwapEvent } from "astro:transitions/client";
 
-      class NavInterceptor extends HTMLElement {
-        connectedCallback() {
-          this.handleGlobalClick = this.handleGlobalClick.bind(this);
-          document.addEventListener("click", this.handleGlobalClick);
-        }
+      const PERSIST = "[data-astro-transition-persist]";
 
-        disconnectedCallback() {
-          document.removeEventListener("click", this.handleGlobalClick);
-        }
+      /**
+       * Astro's default swap implements `transition:persist` by re-parenting the
+       * node: it moves it onto <html>, replaces document.body, then moves it back.
+       * Browsers re-navigate an <iframe> whenever it is re-inserted, so the music
+       * player's YouTube embed reboots on every navigation. Chromium hides this
+       * behind the state-preserving `moveBefore()`; WebKit and Gecko do not.
+       *
+       * So we swap the body's children ourselves and never touch the persisted
+       * nodes. They stay exactly where they are, which also means the custom
+       * element never disconnects.
+       *
+       * Only direct children of <body> can persist under this implementation.
+       *
+       * Astro's own swapBodyElement additionally calls attachShadowRoots() and
+       * reifyMediaElements(). Neither is replicated here because the site ships no
+       * declarative shadow roots and no <video>/<audio>. Revisit if that changes.
+       */
+      document.addEventListener("astro:before-swap", (event) => {
+        const swapEvent = event as TransitionBeforeSwapEvent;
 
-        private handleGlobalClick(event: MouseEvent) {
-          if (
-            event.defaultPrevented ||
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey
-          ) {
-            return;
+        swapEvent.swap = () => {
+          const incoming = swapEvent.newDocument;
+
+          swapFunctions.deselectScripts(incoming);
+          // The visitor's choices, not the page's, so the incoming <html> lacks them.
+          const root = document.documentElement;
+          const preferences = ["data-sidebar-collapsed", "data-reading-narrow"].filter((name) =>
+            root.hasAttribute(name),
+          );
+          swapFunctions.swapRootAttributes(incoming);
+          preferences.forEach((name) => root.setAttribute(name, ""));
+          swapFunctions.swapHeadElements(incoming);
+
+          const restoreFocus = swapFunctions.saveFocus();
+
+          // Drop the incoming copies of anything we are keeping in place.
+          incoming.body.querySelectorAll(PERSIST).forEach((node) => node.remove());
+
+          const kept = new Set(document.body.querySelectorAll(`:scope > ${PERSIST}`));
+
+          if (import.meta.env.DEV) {
+            const nested = document.body.querySelectorAll(`:scope > * ${PERSIST}`);
+            if (nested.length > 0) {
+              console.warn(
+                "[transitions] transition:persist only works on direct children of <body> " +
+                  "with this layout's custom swap. These nodes will be discarded:",
+                nested,
+              );
+            }
           }
 
-          const target = event.target as HTMLElement;
-          if (!target || !(target instanceof Element)) {
-            return;
+          for (const child of [...document.body.children]) {
+            if (!kept.has(child)) child.remove();
           }
 
-          const link = target.closest("a") as HTMLAnchorElement | null;
-          if (!link) {
-            return;
+          for (const { name, value } of [...incoming.body.attributes]) {
+            document.body.setAttribute(name, value);
           }
 
-          if (
-            link.hasAttribute("download") ||
-            link.dataset.astroReload !== undefined ||
-            link.dataset.noNav !== undefined
-          ) {
-            return;
-          }
+          // Insert ahead of the kept nodes so they stay last in the body.
+          document.body.prepend(...[...incoming.body.childNodes]);
 
-          const href = link.getAttribute("href");
-          if (
-            !href ||
-            href.startsWith("#") ||
-            href.startsWith("mailto:") ||
-            href.startsWith("tel:")
-          ) {
-            return;
-          }
-
-          if (link.target && link.target !== "_self") {
-            return;
-          }
-
-          let url;
-          try {
-            url = new URL(link.href, window.location.href);
-          } catch {
-            return;
-          }
-
-          if (url.origin !== window.location.origin) {
-            return;
-          }
-
-          event.preventDefault();
-          void navigate(`${url.pathname}${url.search}${url.hash}`);
-        }
-      }
-
-      if (!customElements.get("nav-interceptor")) {
-        customElements.define("nav-interceptor", NavInterceptor);
-      }
+          restoreFocus();
+        };
+      });
     </script>
   </body>
 </html>

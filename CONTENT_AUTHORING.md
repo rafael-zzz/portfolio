@@ -70,6 +70,18 @@ Runtime serves static localized markdown only.
 - Use callouts with blockquotes:
   - `> [!TIP]`
   - `> Keep this section practical and concise.`
+- Use a glossary accordion in technical posts: a heading followed directly by two or more paragraphs of the form `**Term**: explanation`.
+  - `#### Key Concepts`
+  - `**Prompt Injection**: An attack where a malicious user inserts instructions into a prompt.`
+  - `**Guardrails**: A protective system between the user and the model.`
+  - The accordion is detected by this structure, not by the heading's wording, so translate the heading freely.
+  - It is built when the site is built (`rehypeWritingEnhancements`), so it needs no JavaScript in the browser.
+  - A single `**Term**: explanation` paragraph is left as ordinary prose; it takes two to make a glossary.
+  - v1 constraint: glossary entries must stay single-paragraph; nested blocks are not supported inside an item.
+- An image on its own line becomes a figure, and its alt text becomes the caption, shown below the image as written:
+  - `![Solution Architecture](/writing/<slug>/architecture.png)`
+  - An image that shares a paragraph with text stays inline, with no caption.
+- `##` and `###` headings are numbered in the article and listed in the sidebar's "on this page" outline. Use `####` for headings that should stay out of it. `#####` and `######` are styled as body text, not as headings; prefer a plain paragraph.
 - Use inline HTML when you want precise control:
   - `<span data-size="sm">small</span>`, `<span data-size="lg">large</span>`, `<span data-size="xl">extra large</span>`
   - `<p class="md-lead">lead paragraph</p>`

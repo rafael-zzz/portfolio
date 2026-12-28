@@ -12,13 +12,12 @@ export const esMessages = {
     overviewLabel: "Resumen",
     writingLabel: "Escritos",
     projectsLabel: "Proyectos",
-    githubLabel: "GitHub",
-    linkedinLabel: "LinkedIn",
     languageSwitcherLabel: "Cambiar idioma",
   },
   sidebar: {
     title: "Explorador de Archivos",
     closeSidebarLabel: "Cerrar barra lateral",
+    tocTitle: "En esta página",
     menu: {
       overview: "./resumen",
       writing: "escritos",
@@ -30,6 +29,27 @@ export const esMessages = {
   },
   footer: {
     rightsReserved: "© 2026 Rafael. Todos los derechos reservados.",
+  },
+  player: {
+    regionLabel: "Reproductor de música",
+    openLabel: "Abrir reproductor de música",
+    openText: "Abrir reproductor",
+    closeLabel: "Cerrar reproductor de música",
+    closeText: "Cerrar",
+    previousLabel: "Reproducir pista anterior",
+    previousText: "Anterior",
+    toggleLabel: "Reproducir o pausar pista",
+    playText: "Reproducir",
+    pauseText: "Pausar",
+    nextLabel: "Reproducir pista siguiente",
+    nextText: "Siguiente",
+    genreLabel: "Género",
+    volumeLabel: "Vol",
+    loadingText: "Cargando...",
+    playingText: "Reproduciendo",
+    readyText: "Listo",
+    noTrackText: "Sin pista",
+    unavailableText: "Música no disponible",
   },
   contentFallback: {
     badge: "FALLBACK EN",
@@ -43,6 +63,7 @@ export const esMessages = {
       description:
         "Soy un estudiante brasileño de Ciencias de la Computación con enfoque en ciberseguridad y arquitectura de sistemas. Combino prácticas modernas de seguridad con desarrollo eficiente para crear soluciones de alto rendimiento. Actualmente exploro formas de conectar principios clásicos de computación con tecnología moderna.",
       imageAlt: "Animación de agujero negro",
+      statusLabel: "Estado: activo",
     },
     featuredProjects: {
       title: "Proyectos Destacados",
@@ -51,7 +72,6 @@ export const esMessages = {
         "Una vista compacta de los sistemas y experimentos que mejor representan mi trabajo técnico.",
       browseLabel: "Abrir Hub de Proyectos",
       repoLabel: "Repositorio",
-      externalLabel: "Abrir Enlace",
       emptyLabel: "No hay proyectos destacados disponibles.",
     },
     featuredWriting: {
@@ -114,6 +134,17 @@ export const esMessages = {
       title: "Habilidades",
       eyebrow: "/sys/skills",
       learningLabel: "Aprendiendo",
+      items: {
+        systemsArchitecture: "Arquitectura de Sistemas",
+        penetrationTesting: "Pruebas de Penetración",
+        networkSecurity: "Seguridad de Redes",
+        pythonC: "Python / C",
+        linuxAdministration: "Administración de Linux",
+        dockerK8s: "Docker / K8s",
+        machineLearning: "Aprendizaje Automático",
+        quantumComputing: "Computación Cuántica",
+        formalVerification: "Verificación Formal",
+      },
     },
     cta: {
       title: "Perfiles",
@@ -132,6 +163,9 @@ export const esMessages = {
       readMoreLabel: "Abrir Entrada",
       emptyLabel: "No hay escritos disponibles todavía.",
       tagsLabel: "Etiquetas",
+      mastheadLabel: "Archivo personal de investigación",
+      narrowWidthLabel: "Columna estrecha",
+      fullWidthLabel: "Ancho completo",
     },
   },
   projects: {
@@ -141,9 +175,7 @@ export const esMessages = {
       summary:
         "Tarjetas externas de proyectos con foco en el problema, el rol técnico, la stack y dónde inspeccionar el trabajo.",
       repoLabel: "Repositorio",
-      externalLabel: "Enlace Externo",
       statusLabel: "Estado",
-      stackLabel: "Stack",
       yearLabel: "Ano",
       roleLabel: "Rol",
       emptyLabel: "No hay proyectos disponibles todavía.",

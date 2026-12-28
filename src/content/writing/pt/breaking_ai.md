@@ -12,7 +12,7 @@ tags: [security, artificial intelligence, adversarial attacks]
 
 #### Introdução
 
-##### Para começar, não vou entrar em pequenos detalhes porque minha memória é falha. Quero agradecer a todos os mentores, colegas de equipe, competidores e todos que ajudaram no projeto, diretamente, indiretamente ou me ouvindo tagarelar empolgado sobre o progresso que eu e minha equipe estávamos fazendo. Eu com certeza não teria uma experiência tão satisfatória sem todos vocês e espero que saibam disso. Estou escrevendo isso também para o eu de 2 anos atrás, que não acreditava que isso seria possível e teria aqueles olhos de curiosidade infantil ouvindo sobre isso.
+Para começar, não vou entrar em pequenos detalhes porque minha memória é falha. Quero agradecer a todos os mentores, colegas de equipe, competidores e todos que ajudaram no projeto, diretamente, indiretamente ou me ouvindo tagarelar empolgado sobre o progresso que eu e minha equipe estávamos fazendo. Eu com certeza não teria uma experiência tão satisfatória sem todos vocês e espero que saibam disso. Estou escrevendo isso também para o eu de 2 anos atrás, que não acreditava que isso seria possível e teria aqueles olhos de curiosidade infantil ouvindo sobre isso.
 
 ---
 
@@ -124,13 +124,13 @@ Ainda precisávamos de uma forma de permitir que usuários não-técnicos usasse
 
 Foram ótimas 6 semanas, onde pude estar em um ambiente que fui diariamente desafiado com gente animada, que queria estar ali e rir à toa, se desafiando junto, "já que a única forma de fazer coisas impossíveis é se divertir enquanto faz, se rodeando de gente mais inteligente que você". Me marcou de uma forma que já lembro saudoso. Fico feliz com o que conseguimos fazer com o projeto, e só conseguimos graças a todo o apoio e estrutura fornecidos.
 
-#### "Se eu vi mais longe, foi por estar sobre ombros de gigantes."
-
-- #### - Isaac Newton
+> "Se eu vi mais longe, foi por estar sobre ombros de gigantes."
+>
+> — Isaac Newton
 
 ---
 
-# Recursos e Referências:
+## Recursos e Referências:
 
 - [CISSA TOOL/Inje.X](https://github.com/pauloed94/cissa-tool)
 - [Redes Neurais por 3Blue1Brown](https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&si=vs3WlOPWixxmOj9b)

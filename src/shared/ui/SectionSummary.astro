@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** "band" adds the gradient wash and bottom rule the hub pages use. */
+  variant?: "plain" | "band";
+  class?: string;
+}
+
+const { variant = "plain", class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "section-summary font-mono",
+    variant === "band" && "section-summary--band",
+    className,
+  ]}
+>
+  <slot />
+</div>

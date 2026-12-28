@@ -1,7 +1,7 @@
 ---
 locale: en
 title: Breaking AI
-description: Saudacious remarks about dreaming of eletric sheeps and teenage desires
+description: Notes from building and testing adversarial attacks against open-weight AI models.
 publishedAt: 2026-03-05
 draft: false
 featured: true
@@ -10,7 +10,7 @@ tags: [security, artificial intelligence, adversarial attacks]
 
 #### Introduction
 
-##### First of all, I am not going into all details since my memory is not that great. Second, I would like to thank all the mentors, teamates, competitors and everyone who helped on the project, either directly, indirectly or hearing me talk excitedly about the progress that me and my team had been doing, I would absolutely not have such a satisfying experience without any of you all, and I hope you at least know that. I am also writing this for the me of 2 years ago, who did not believe any of this was possible, and would have those childlike wonder eyes hearing about it.
+First of all, I am not going into all details since my memory is not that great. Second, I would like to thank all the mentors, teamates, competitors and everyone who helped on the project, either directly, indirectly or hearing me talk excitedly about the progress that me and my team had been doing, I would absolutely not have such a satisfying experience without any of you all, and I hope you at least know that. I am also writing this for the me of 2 years ago, who did not believe any of this was possible, and would have those childlike wonder eyes hearing about it.
 
 ---
 
@@ -65,8 +65,8 @@ Right, now you know the scope of what we are getting at, but how do these attack
 ### The Inference Process
 
 - 3.2.1: After training (and during it), these images go through the process of `Forward Propagation` through the model, with every weight and internal layers being relevant for the image classification.
-- 3.2.4: You now have a plot that can, given a cat or dog image, establish where it should stay on that plot, with a certain accuracy given.
-- 3.2.1: If the inference is constantly incorrect, you can identify which weights and layers had the most relevance in that misprediction and run a `Backwards Propagation` algorithm to reduce that `Loss Score`. This leads us to the next step, the inference.
+- 3.2.2: You now have a plot that can, given a cat or dog image, establish where it should stay on that plot, with a certain accuracy given.
+- 3.2.3: If the inference is constantly incorrect, you can identify which weights and layers had the most relevance in that misprediction and run a `Backwards Propagation` algorithm to reduce that `Loss Score`. This leads us to the next step, the inference.
 
 ### Adversarial Attacks
 
@@ -122,13 +122,13 @@ We still needed a way to enable non-technical users to use our tool, so we proto
 
 It was six great weeks, I got to be in an environment where I was challenged daily by enthusiastic people who wanted to be there and laugh freely, challenging ourselves together, "because the only way of doing impossible things is to have fun while you do them, and to get surrounded by people that are smarter than you are". It marked me in a way that I already remember fondly. I'm happy with what we managed to do with the project, and we only succeeded thanks to all the support and structure provided.
 
-#### "IF I could see farther, was by standing on the shoulders of giants."
-
-- #### - Isaac Newton
+> "IF I could see farther, was by standing on the shoulders of giants."
+>
+> — Isaac Newton
 
 ---
 
-# Resources & References:
+## Resources & References:
 
 - [CISSA Tool](https://github.com/pauloed94/cissa-tool)
 - [Neural Networks by 3Blue1Brown](https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&si=vs3WlOPWixxmOj9b)
